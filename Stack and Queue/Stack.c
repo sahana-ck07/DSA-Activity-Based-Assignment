@@ -1,66 +1,65 @@
 #include <stdio.h>
-#define SIZE 5
+#include <ctype.h>
 
-int stack[SIZE];
+char stack[100];
 int top = -1;
 
-void push()
+void push(char x)
 {
-    int value;
-
-    if(top == SIZE - 1)
-        printf("Stack Overflow\n");
-    else
-    {
-        printf("Enter value: ");
-        scanf("%d", &value);
-        top++;
-        stack[top] = value;
-    }
+    stack[++top] = x;
 }
 
-void pop()
+char pop()
 {
-    if(top == -1)
-        printf("Stack Underflow\n");
-    else
-    {
-        printf("Deleted element: %d\n", stack[top]);
-        top--;
-    }
+    return stack[top--];
 }
 
-void display()
+int priority(char x)
 {
-    int i;
-
-    if(top == -1)
-        printf("Stack is Empty\n");
-    else
-    {
-        printf("Stack elements:\n");
-        for(i = top; i >= 0; i--)
-            printf("%d\n", stack[i]);
-    }
+    if (x == '+' || x == '-')
+        return 1;
+    if (x == '*' || x == '/')
+        return 2;
+    return 0;
 }
 
 int main()
 {
-    int choice;
+    char exp[100], x;
+    int i;
 
-    while(1)
+    printf("Enter infix expression: ");
+    scanf("%s", exp);
+
+    printf("Postfix expression: ");
+
+    for (i = 0; exp[i] != '\0'; i++)
     {
-        printf("\n1.Push\n2.Pop\n3.Display\n4.Exit");
-        printf("\nEnter choice: ");
-        scanf("%d", &choice);
+        if (isalnum(exp[i]))
+            printf("%c", exp[i]);
 
-        switch(choice)
+        else if (exp[i] == '(')
+            push(exp[i]);
+
+        else if (exp[i] == ')')
         {
-            case 1: push(); break;
-            case 2: pop(); break;
-            case 3: display(); break;
-            case 4: return 0;
-            default: printf("Invalid choice\n");
+            while (top != -1 && stack[top] != '(')
+                printf("%c", pop());
+
+            pop();
+        }
+        else
+        {
+            while (top != -1 &&
+                   priority(stack[top]) >= priority(exp[i]))
+                printf("%c", pop());
+
+            push(exp[i]);
         }
     }
+
+    while (top != -1)
+        printf("%c", pop());
+
+    return 0;
 }

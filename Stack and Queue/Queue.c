@@ -4,35 +4,29 @@
 int queue[SIZE];
 int front = -1, rear = -1;
 
-void enqueue()
+void enqueue(int x)
 {
-    int value;
-
-    if(rear == SIZE - 1)
-        printf("Queue Overflow\n");
+    if (rear == SIZE - 1)
+        printf("Queue is Full\n");
     else
     {
-        printf("Enter value: ");
-        scanf("%d", &value);
-
-        if(front == -1)
+        if (front == -1)
             front = 0;
 
-        rear++;
-        queue[rear] = value;
+        queue[++rear] = x;
+        printf("Inserted: %d\n", x);
     }
 }
 
 void dequeue()
 {
-    if(front == -1 || front > rear)
-        printf("Queue Underflow\n");
+    if (front == -1 || front > rear)
+        printf("Queue is Empty\n");
     else
     {
-        printf("Deleted element: %d\n", queue[front]);
-        front++;
+        printf("Deleted: %d\n", queue[front++]);
 
-        if(front > rear)
+        if (front > rear)
             front = rear = -1;
     }
 }
@@ -41,33 +35,28 @@ void display()
 {
     int i;
 
-    if(front == -1)
+    if (front == -1)
         printf("Queue is Empty\n");
     else
     {
-        printf("Queue elements:\n");
-        for(i = front; i <= rear; i++)
+        for (i = front; i <= rear; i++)
             printf("%d ", queue[i]);
+
+        printf("\n");
     }
 }
 
 int main()
 {
-    int choice;
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
 
-    while(1)
-    {
-        printf("\n\n1.Enqueue\n2.Dequeue\n3.Display\n4.Exit");
-        printf("\nEnter choice: ");
-        scanf("%d", &choice);
+    display();
 
-        switch(choice)
-        {
-            case 1: enqueue(); break;
-            case 2: dequeue(); break;
-            case 3: display(); break;
-            case 4: return 0;
-            default: printf("Invalid choice\n");
-        }
-    }
+    dequeue();
+
+    display();
+
+    return 0;
 }

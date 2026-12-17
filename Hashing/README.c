@@ -49,3 +49,44 @@ Searching	O(1)	O(m)
 
 - Space Complexity: O(m)
 Here, m represents the size of the hash table.
+Chaining--
+  2. Problem Statement
+Write a C program to implement a hash table using the chaining technique to insert, search, and display elements.
+2. Algorithm
+1. Create a hash table with a fixed size.
+2. Initialize all hash table entries to NULL.
+3. Calculate the hash index using key % SIZE.
+4. Create a new node for the given key.
+5. Insert the node into the linked list at that index.
+6. Search for an element by traversing the linked list.
+7. Display all elements in the hash table.
+4. Sample Input
+Insert these elements:
+10
+20
+15
+25
+35
+
+5. Sample Output
+Hash Table:
+
+0: 20 -> 10 -> NULL
+1: NULL
+2: NULL
+3: NULL
+4: NULL
+5: 35 -> 25 -> 15 -> NULL
+6: NULL
+7: NULL
+8: NULL
+9: NULL
+
+6. Time and Space Complexity
+Operation	Average Case	Worst Case
+Insertion	O(1)	O(n)
+Searching	O(1)	O(n)
+Display	O(n + SIZE)	O(n + SIZE)
+
+
+Space Complexity: O(SIZE + n), where n is the number of elements.
